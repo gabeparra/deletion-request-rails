@@ -1,0 +1,29 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Request #<%= @entry.id %> | Deletion desk</title>
+  <link rel="stylesheet" href="/desk.css">
+</head>
+<body>
+  <header>Deletion desk <span>Synthetic records lab</span></header>
+  <main>
+    <p class="reference">Case <%= format("%06d", @entry.id) %></p>
+    <h1>Deletion request</h1>
+    <dl>
+      <div><dt>Subject</dt><dd><code><%= @entry.subject_ref %></code></dd></div>
+      <div><dt>Current status</dt><dd><%= @history.last.state.capitalize %></dd></div>
+    </dl>
+    <h2>Status history</h2>
+    <ol>
+      <% @history.each do |event| %>
+        <li><div><strong><%= event.state.capitalize %></strong>
+          <% unless event.deleted_count.nil? %><p><%= pluralize(event.deleted_count, "sample record") %> deleted</p><% end %>
+        </div><time datetime="<%= event.created_at.iso8601(6) %>"><%= event.created_at.utc.strftime("%Y-%m-%d %H:%M:%S UTC") %></time></li>
+      <% end %>
+    </ol>
+    <a href="<%= request_path(@entry, format: :json) %>">View JSON</a>
+  </main>
+</body>
+</html>

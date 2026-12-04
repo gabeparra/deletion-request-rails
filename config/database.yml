@@ -1,0 +1,14 @@
+default: &default
+  adapter: postgresql
+  encoding: unicode
+  host: <%= ENV.fetch("PGHOST", "db") %>
+  username: <%= ENV.fetch("PGUSER", "postgres") %>
+  pool: 8
+
+development:
+  <<: *default
+  database: deletion_desk_development
+
+test:
+  <<: *default
+  database: deletion_desk_test

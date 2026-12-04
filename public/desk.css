@@ -1,0 +1,14 @@
+* { box-sizing: border-box; }
+body { margin: 0; background: #f7f7f2; color: #233737; font: 1rem/1.5 "DM Sans", system-ui, sans-serif; }
+header { display: flex; align-items: baseline; gap: 1.5rem; padding: 1rem max(5vw, calc((100% - 52rem)/2)); border-bottom: 1px solid #c2cec9; font-size: 1.2rem; font-weight: 650; }
+header span, .reference, dt, time { color: #506562; font-size: .9rem; }
+main { max-width: 52rem; margin: 3rem auto; padding: 0 1rem; }
+.reference, code, time { font-family: "IBM Plex Mono", ui-monospace, monospace; }
+h1 { font-size: clamp(2.4rem, 6vw, 4rem); letter-spacing: -.06em; line-height: 1; margin: .7rem 0 2rem; }
+dl { display: flex; flex-wrap: wrap; gap: 1rem 4rem; padding: 1.4rem 1.7rem; border-radius: .5rem; background: #dfeade; }
+dd { margin: .25rem 0 0; font-weight: 600; }
+h2 { margin-top: 2.5rem; font-size: 1.4rem; }
+ol { list-style: none; margin: 0 0 1.5rem; padding: 0; }
+li { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: baseline; gap: .5rem; border-top: 1px solid #c2cec9; padding: 1rem 0; }
+li p { margin: .2rem 0; }
+a { color: #14534a; text-underline-offset: .2em; }

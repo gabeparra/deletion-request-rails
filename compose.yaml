@@ -1,0 +1,35 @@
+x-app: &app
+  build: .
+  environment:
+    PGHOST: db
+  depends_on:
+    db:
+      condition: service_healthy
+
+services:
+  db:
+    image: docker.io/library/postgres:18.7-alpine
+    environment:
+      POSTGRES_HOST_AUTH_METHOD: trust
+    healthcheck:
+      test: ["CMD", "pg_isready", "-U", "postgres"]
+      interval: 1s
+      timeout: 3s
+      retries: 30
+    volumes:
+      - cases:/var/lib/postgresql
+  web:
+    <<: *app
+    ports:
+      - "127.0.0.1:${LAB_PORT:-3000}:3000"
+    healthcheck:
+      test: ["CMD", "ruby", "-rnet/http", "-e", "exit(Net::HTTP.get_response(URI('http://127.0.0.1:3000/up')).code == '200')"]
+      interval: 1s
+      timeout: 3s
+      retries: 30
+  worker:
+    <<: *app
+    command: ["bin/jobs", "start", "--skip-recurring"]
+
+volumes:
+  cases:

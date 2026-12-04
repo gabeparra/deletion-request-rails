@@ -1,0 +1,2 @@
+class SampleRecord < ApplicationRecord
+end
